@@ -1,0 +1,29 @@
+.overview-card {
+  margin: 24px;
+  padding: 20px;
+}
+
+.project-info p {
+  margin: 4px 0;
+}
+
+.team-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.member {
+  background: #f3f3f3;
+  padding: 6px 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.task-table {
+  margin-top: 12px;
+  width: 100%;
+}

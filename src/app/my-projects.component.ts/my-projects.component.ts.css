@@ -1,0 +1,18 @@
+.projects-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.project-card {
+  padding: 15px;
+}
+
+.progress-section {
+  margin: 10px 0;
+}
+
+.team-section {
+  margin: 10px 0;
+}

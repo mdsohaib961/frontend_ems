@@ -1,0 +1,39 @@
+<mat-card class="overview-card">
+  <mat-card-title>{{ project?.name }} - Overview</mat-card-title>
+  <mat-card-content>
+
+    <div class="project-info">
+      <p><strong>Client:</strong> {{ project?.client }}</p>
+      <p><strong>Status:</strong> <span [ngClass]="project?.status.toLowerCase()">{{ project?.status }}</span></p>
+      <p><strong>Start Date:</strong> {{ project?.startDate }}</p>
+      <p><strong>End Date:</strong> {{ project?.endDate }}</p>
+    </div>
+
+    <mat-progress-bar mode="determinate" [value]="progressPercent"></mat-progress-bar>
+    <p>{{ completedTasks }} of {{ totalTasks }} tasks completed ({{ progressPercent }}%)</p>
+
+    <h3>Team Members</h3>
+    <div class="team-list">
+      <div *ngFor="let member of project?.team" class="member">
+        <mat-icon>person</mat-icon> {{ member.name }}
+      </div>
+    </div>
+
+    <h3>Task Summary</h3>
+    <table mat-table [dataSource]="project?.tasks" class="mat-elevation-z1 task-table">
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>Task</th>
+        <td mat-cell *matCellDef="let t">{{ t.title }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let t">{{ t.status }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="['title', 'status']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['title', 'status'];"></tr>
+    </table>
+
+  </mat-card-content>
+</mat-card>

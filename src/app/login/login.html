@@ -1,0 +1,26 @@
+<div style="max-width: 400px; margin: 50px auto;">
+  <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+    <mat-form-field appearance="outline" style="width: 100%;">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" type="email" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" style="width: 100%;">
+      <mat-label>Password</mat-label>
+      <input matInput formControlName="password" type="password" />
+    </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit" style="width: 100%;">Login</button>
+  </form>
+
+ <div style="margin-top: 12px; text-align: right; display: flex; justify-content: space-between;">
+  
+  <button mat-button class="white-button" (click)="goToRegister()">
+    <span>New User? Register</span>
+  </button>
+
+  <button mat-button class="white-button" (click)="goToForgotPassword()">
+    <span>Forgot Password?</span>
+  </button>
+
+</div>

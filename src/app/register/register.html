@@ -1,0 +1,82 @@
+<div class="register-container">
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <div class="logo-box">
+      <h2>Anil Kumar<br><span>LOGO NAME</span></h2>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+    <div class="form-wrapper">
+      <h2 class="register-title">REGISTER</h2>
+      <p class="register-subtitle">It's completely free</p>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+        <mat-form-field appearance="outline" class="custom-white-field full-width">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" type="email" />
+          <mat-icon matSuffix>mail</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="custom-white-field full-width">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" />
+          <mat-icon matSuffix>person</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="custom-white-field full-width">
+          <mat-label>Password</mat-label>
+          <input matInput formControlName="password" type="password" />
+          <mat-icon matSuffix>lock</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="custom-white-field full-width">
+          <mat-label>Role</mat-label>
+          <mat-select formControlName="role">
+            <mat-option value="ADMIN">Admin</mat-option>
+            <mat-option value="EMPLOYEE">Developer</mat-option>
+             <mat-option value="TESTER">Tester</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="custom-white-field full-width">
+          <mat-label>Address</mat-label>
+          <textarea matInput formControlName="address"></textarea>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="custom-white-field full-width">
+          <mat-label>Phone Number</mat-label>
+          <input matInput formControlName="phoneNumber" />
+          <mat-icon matSuffix>phone</mat-icon>
+        </mat-form-field>
+
+        <div class="form-row">
+          <div class="custom-file-upload">
+            <label for="fileInput">
+              <mat-icon>attach_file</mat-icon>
+              <span>{{ selectedFile?.name || 'Attach a File' }}</span>
+            </label>
+            <input
+              type="file"
+              id="fileInput"
+              (change)="onFileSelected($event)"
+              accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
+            />
+          </div>
+        </div>
+        
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="registerForm.invalid"
+          class="submit-btn"
+          disableRipple
+        >
+          <mat-icon>how_to_reg</mat-icon>&nbsp;Register
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

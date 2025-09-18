@@ -1,0 +1,152 @@
+
+
+<div class="dashboard-content">
+  <!-- 1. User Overview / Welcome -->
+<div class="welcome-section">
+  <div>
+    <h2>Welcome, {{ user.email }} 👋</h2>
+    <p class="subtext">Role: {{ userRole }} | Last login: {{ lastLoginTime }}</p>
+  </div>
+
+  <button mat-icon-button color="primary" (click)="openHelpDialog(helpDialog)">
+    <mat-icon>help_outline</mat-icon>
+  </button>
+</div>
+
+  <mat-card class="section-card">
+    <h3>Quick Actions</h3>
+    <div class="quick-actions">
+ <button mat-raised-button color="primary" routerLink="/create-task">Create Task</button>
+<button mat-raised-button color="primary" routerLink="/view-timesheets">View Timesheets</button>
+<button mat-raised-button color="primary" routerLink="/project-overview.component">Project Overview</button>
+<button mat-raised-button color="primary" routerLink="/employee-directory.component">Employee Directory</button>
+<button mat-raised-button color="primary" routerLink="/task-list.component">View all tasks</button>
+
+
+    </div>
+  </mat-card>
+  <!-- 2. Key Metrics (Widgets) -->
+  <div class="widget-grid">
+    <mat-card class="widget">Total Employees: <strong>25</strong></mat-card>
+    <mat-card class="widget">Active Projects: <strong>5</strong></mat-card>
+    <mat-card class="widget">Tasks Due Today: <strong>8</strong></mat-card>
+    <mat-card class="widget">Pending Approvals: <strong>3</strong></mat-card>
+  </div>
+
+  <!-- 3. Today's Schedule / Tasks -->
+  <mat-card class="section-card">
+    <h3>Today's Tasks</h3>
+    <ul>
+      <li>📝 Review employee timesheets</li>
+      <li>📌 Assign new tasks to Team Alpha</li>
+      <li>📁 Follow up on Project Canteen Management</li>
+    </ul>
+  </mat-card>
+
+  <!-- 4. Productivity Chart / Timesheet -->
+  <mat-card class="section-card">
+    <h3>Team Productivity</h3>
+    
+  </mat-card>
+  
+
+  <!-- 5. Recent Activity Feed -->
+  <mat-card class="section-card">
+    <h3>Recent Activity</h3>
+    <ul>
+      <li><strong>Ravi</strong> submitted task report at 10:00 AM</li>
+      <li><strong>Sneha</strong> updated Project Alpha to "In Review"</li>
+      <li><strong>Ashok</strong> logged 8 hours for yesterday</li>
+    </ul>
+  </mat-card>
+
+  <!-- 6. Quick Links / Shortcuts -->
+  
+
+</div>
+<mat-menu #profileMenu="matMenu">
+  <ng-container *ngIf="user">
+    <button mat-menu-item disabled>
+      <strong>{{ user.fullName }}</strong>
+    </button>
+    <button mat-menu-item disabled>
+      {{ user.email }}
+    </button>
+    <button mat-menu-item disabled>
+      Username: {{ user.username }}
+    </button>
+  </ng-container>
+
+  <ng-container *ngIf="!user">
+    <button mat-menu-item disabled>
+      Loading profile...
+    </button>
+  </ng-container>
+</mat-menu>
+
+
+
+<mat-menu #Logout="matMenu" class="logout-popup-menu">
+  <div style="padding: 16px; text-align: center; width: 220px;">
+    <div style="font-weight: bold; margin-top: 8px;">Anilkumar</div>
+    <div style="font-size: 13px; color: gray;">anilkumar</div>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <div style="padding: 10px; text-align: center;">
+    <div style="margin-bottom: 8px;">Do you want to logout?</div>
+    <div style="display: flex; justify-content: space-around;">
+      <button mat-stroked-button color="warn" (click)="onLogout()">Logout</button>
+      <button mat-stroked-button color="primary" [matMenuTriggerFor]="null">Cancel</button>
+    </div>
+  </div>
+</mat-menu>
+
+<mat-menu #about="matMenu" class="logout-popup-menu">
+  <div style="padding: 16px; width: 280px; font-family: 'Roboto', sans-serif;">
+    <h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 600; text-align: center; color: #3f51b5;">
+      Employee Tracking System
+    </h3>
+
+    <mat-divider></mat-divider>
+
+
+  <p>
+  This application is designed to streamline workforce management by allowing administrators and team leads to:
+  </p>
+
+<ul style="padding-left: 18px; font-size: 13px; margin-top: 8px; color: #555;">
+  <li>Track employee working hours and task status</li>
+  <li>Assign and monitor project progress</li>
+  <li>Analyze productivity with real-time reports</li>
+  <li>Manage roles and user access efficiently</li>
+</ul>
+
+    <p style="font-size: 12px; color: gray; margin-top: 16px;">
+      <strong>Version:</strong> 1.0.0<br>
+      <strong>Developed by:</strong> Anil kumar siluguri<br>
+      <strong>Contact:</strong> silugurianilkumar.com / 9676599156
+    </p>
+  </div>
+</mat-menu>
+
+<ng-template #helpDialog>
+  <h2 mat-dialog-title> Dashboard User Manual</h2>
+  <mat-dialog-content>
+    <p>Welcome to the Employee Tracking System Dashboard!</p>
+    <ul>
+      <li><strong>Quick Actions:</strong> Create tasks, view timesheets, and access project/employee data quickly.</li>
+      <li><strong>Key Metrics:</strong> Shows total employees, active projects, tasks due today, and pending approvals.</li>
+      <li><strong>Today's Tasks:</strong> List of priority items you should focus on today.</li>
+      <li><strong>Team Productivity:</strong> Charts and data showing overall team performance.</li>
+      <li><strong>Recent Activity:</strong> Displays the latest updates from your team.</li>
+    </ul>
+    <p style="font-size: 13px; color: gray;">Use this dashboard to monitor productivity and manage tasks efficiently 🚀</p>
+  </mat-dialog-content>
+
+  <div mat-dialog-actions align="end">
+    <button mat-raised-button color="primary" mat-dialog-close>Got it!</button>
+  </div>
+</ng-template>
+

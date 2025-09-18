@@ -1,0 +1,191 @@
+
+.dashboard-content {
+  padding: 16px;
+}
+.custom-toolbar {
+  background-color: #3f51b5; /* Replace with any color you like */
+  color: white; /* Optional: ensures text is readable */
+}
+.custom-toolbar {
+  background-color: #3f51b5; /* or any custom background color */
+}
+
+.white-button {
+  color: white !important;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+.custom-toolbar {
+  background-color: #3f51b5;
+  color: white;
+}
+
+.white-button {
+  color: white;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.profile-popup-menu .mat-menu-content {
+  padding: 0 !important;
+}
+
+.logout-popup-menu .mat-menu-content {
+  padding: 0 !important;
+}
+.about-popup-menu .mat-menu-content {
+  padding: 0 !important;
+}
+.dashboard-content {
+  padding: 20px;
+  font-family: Roboto, sans-serif;
+}
+
+.welcome-section {
+  margin-bottom: 24px;
+}
+
+.widget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.widget {
+  text-align: center;
+  font-size: 16px;
+  padding: 16px;
+  background-color: #f1f5f9;
+}
+
+.section-card {
+  margin-bottom: 24px;
+  padding: 16px;
+}
+
+.quick-actions button {
+  margin-right: 12px;
+  margin-top: 8px;
+}
+
+.subtext {
+  font-size: 13px;
+  color: gray;
+}
+/* Customize the menu panel */
+::ng-deep .mat-menu-panel {
+  background-color: #1976d2 !important; /* Blue background */
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Customize the menu items */
+::ng-deep .mat-menu-item {
+  color: white !important;         /* White text */
+  font-size: 16px !important;      /* Slightly larger font */
+  font-weight: 500;
+  padding: 14px 20px !important;
+}
+
+/* Hover effect */
+::ng-deep .mat-menu-item:hover {
+  background-color: #115293 !important;  /* Darker blue on hover */
+}
+.profile-container {
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  margin-right: 15px;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+}
+
+.email,
+.username {
+  font-size: 13px;
+  color: gray;
+}
+
+/*Sohaib*/
+
+/* Super-sized menu */
+::ng-deep .mat-menu-panel.profile-menu {
+  width: 1200px !important;           /* Increased width even more */
+  max-height: 800px !important;       /* Taller menu */
+  padding: 40px 32px !important;      /* More spacious padding */
+  border-radius: 16px;                /* Softer corners */
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25); /* Deeper shadow for more depth */
+  background-color: #fff;             /* Ensure white background */
+  overflow: auto !important;          /* Scroll if content exceeds */
+  transition: all 0.3s ease-in-out;   /* Smooth visual transition */
+}
+
+/* Centered container */
+.profile-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 100%;                    /* Responsive */
+}
+
+/* Profile image */
+.profile-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 24px;
+  border: 3px solid #ccc;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer; /* Optional: shows it's interactive */
+}
+
+/* Hover effect */
+.profile-image:hover {
+  transform: scale(1.05);               /* Slight zoom */
+  border-color: #15181b;                /* Highlighted border */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+}
+
+
+/* Profile details text */
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Username */
+.username {
+  font-size: 24px;
+  font-weight: bold;
+  color: #111;
+}
+
+/* Email */
+.user-email {
+  font-size: 17px;
+  color: #444;
+}
+
+/* Role */
+.user-role {
+  font-size: 16px;
+  color: #666;
+  font-style: italic;
+}

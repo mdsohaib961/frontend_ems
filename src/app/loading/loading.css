@@ -1,0 +1,65 @@
+.language-selector {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.language-selector select {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.language-selector select:hover {
+  border-color: #007bff;
+}
+
+.landing-container {
+  position: relative;
+  padding-top: 80px; /* leaves space for the language dropdown */
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app-info h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.app-info p {
+  font-size: 16px;
+  color: #666;
+}
+
+.navigation-buttons {
+  margin-top: 30px;
+}
+
+.white-button {
+  background: white;
+  color: #007bff;
+  margin: 10px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s, color 0.3s;
+}
+
+.white-button:hover {
+  background: #007bff;
+  color: white;
+}
+
+footer {
+  margin-top: 50px;
+  color: #999;
+  font-size: 13px;
+}

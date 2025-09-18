@@ -1,0 +1,48 @@
+<div class="dashboard-container">
+  <h2 class="title">Tester Dashboard</h2>
+
+  
+<div class="quick-actions">
+
+    <button routerLink="/submit-timesheet">Raise Bug</button>
+    <button routerLink="/my-projects">Raise tasks</button>
+    <button routerLink="/profile">view All Tasks / bugs</button>
+  </div>
+
+  <div class="grid">
+    
+    <!-- Assigned Test Cases -->
+    <div class="card">
+      <h3>Assigned Test Cases</h3>
+      <p>Pending <strong>{{assigned.pending}}</strong></p>
+      <p>Completed <strong>{{assigned.completed}}</strong></p>
+    </div>
+
+    <!-- Bug Reports -->
+    <div class="card">
+      <h3>Bug Reports</h3>
+      <p>Open <strong class="open">{{bugReports.open}}</strong></p>
+      <p>Closed <strong class="closed">{{bugReports.closed}}</strong></p>
+    </div>
+
+    <!-- Test Execution Progress -->
+    <div class="card">
+      <h3>Test Execution Progress</h3>
+      <p>Test cases executed</p>
+      <div class="progress-bar">
+        <div class="progress-fill"
+             [style.width.%]="(testProgress.executed/testProgress.total)*100"></div>
+      </div>
+      <p><strong>{{testProgress.executed}} / {{testProgress.total}}</strong></p>
+    </div>
+
+    <!-- Retesting/Verification -->
+    <div class="card">
+      <h3>Retesting/Verification</h3>
+      <ul>
+        <li *ngFor="let bug of retesting">{{bug}}</li>
+      </ul>
+    </div>
+
+  </div>
+</div>

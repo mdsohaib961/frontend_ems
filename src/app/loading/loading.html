@@ -1,0 +1,28 @@
+<!-- Language Dropdown in top-right -->
+<div class="language-selector">
+  <select class="form-select" (change)="onLanguageChange($event)" aria-label="Select language">
+    <option value="en">English</option>
+    <option value="es">Spanish</option>
+    <option value="fr">French</option>
+    <option value="hi">Hindi</option>
+    <option value="de">German</option>
+    <option value="zh">Chinese</option>
+  </select>
+</div>
+
+<!-- Main Landing Page -->
+<div class="landing-container">
+  <div class="app-info">
+    <h1>Welcome to Employee Tracker</h1>
+    <p>Your all-in-one solution to manage tasks, teams, and productivity in real time.</p>
+  </div>
+
+  <div class="navigation-buttons">
+    <button mat-button class="white-button" routerLink="/login"><span>Login</span></button>
+    <button mat-button class="white-button" routerLink="/register"><span>Register</span></button>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Employee Tracker - All rights reserved.</p>
+  </footer>
+</div>

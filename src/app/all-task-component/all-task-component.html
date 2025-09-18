@@ -1,0 +1,10 @@
+<div class="dashboard">
+  <h2>Welcome, {{ employeeName }} 👋</h2>
+  <p>Role: Employee | Last login: {{ lastLogin }}</p>
+
+  <div class="quick-actions">
+<button (click)="goToTasks()">Create Task</button>
+    <button routerLink="/profile">View All Tasks</button>
+  </div>
+
+</div>

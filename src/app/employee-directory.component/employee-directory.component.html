@@ -1,0 +1,26 @@
+<div class="search-box">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Search Employee</mat-label>
+    <input matInput [(ngModel)]="searchTerm" (input)="filterEmployees()" placeholder="Enter name">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+</div>
+
+
+
+<div class="employee-grid">
+  <mat-card *ngFor="let emp1 of filteredEmployees; let i = index" (dblclick)="editEmployee(emp1)">
+
+    <mat-card-title>{{ i + 1 }}</mat-card-title>
+    <img [src]="'http://localhost:9000/attachments/' + emp1.registerImage" alt="Employee Image" class="card-image" />
+    <mat-card-content style="flex: 1;">
+      <p><strong>Name:</strong> {{ emp1.name }}</p>
+      <p><strong>Email:</strong> {{ emp1.email }}</p>
+      <p><strong>Role:</strong> {{ emp1.role }}</p>
+      <p><strong>Phone Number:</strong> {{ emp1.phoneNumber }}</p>
+      <p><strong>Address:</strong> {{ emp1.address }}</p>
+    </mat-card-content>
+     
+  </mat-card>
+</div>
+

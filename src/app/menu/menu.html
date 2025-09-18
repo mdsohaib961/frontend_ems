@@ -1,0 +1,12 @@
+<!-- menu.component.html -->
+<button mat-button [matMenuTriggerFor]="appMenu">
+  Menu <mat-icon>arrow_drop_down</mat-icon>
+</button>
+
+<mat-menu #appMenu="matMenu">
+  <button mat-menu-item>Dashboard</button>
+  <button mat-menu-item>Profile</button>
+  <button mat-menu-item>Settings</button>
+  <mat-divider></mat-divider>
+  <button mat-menu-item>Logout</button>
+</mat-menu>

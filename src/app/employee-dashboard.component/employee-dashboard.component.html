@@ -1,0 +1,33 @@
+<div class="dashboard">
+  <h2>Welcome, {{ employeeName }} 👋</h2>
+  <p>Role: Employee | Last login: {{ lastLogin }}</p>
+
+  <div class="quick-actions">
+<button (click)="goToTasks()">My Tasks</button>
+<button (click)="goToSubmission()">Submit Timesheet</button>
+<button (click)="goToMyProject()">My Projects</button>
+<button (click)="goToUpdateProfile()">Update Profile</button>
+  </div>
+
+  <div class="summary">
+    <div class="card">🟢 Assigned Tasks: {{ assignedTasks }}</div>
+    <div class="card">✅ Completed Tasks: {{ completedTasks }}</div>
+    <div class="card">🕒 Tasks Due Today: {{ tasksDueToday }}</div>
+    <div class="card">⏱️ Hours Logged Today: {{ hoursLoggedToday }}</div>
+    <div class="card">🗓️ Timesheet Status: {{ timesheetStatus }}</div>
+  </div>
+
+  <div class="projects">
+    <h3>My Projects</h3>
+    <ul>
+      <li *ngFor="let project of projects">- {{ project }}</li>
+    </ul>
+  </div>
+
+  <div class="activity">
+    <h3>Recent Activity</h3>
+    <ul>
+      <li *ngFor="let activity of activityFeed">- {{ activity }}</li>
+    </ul>
+  </div>
+</div>

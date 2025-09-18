@@ -1,0 +1,52 @@
+<mat-card>
+  <mat-card-title>All Tasks</mat-card-title>
+  <mat-card-content>
+    <mat-table [dataSource]="tasks" class="mat-elevation-z8" style="width: 100%;">
+      <ng-container matColumnDef="project">
+        <th mat-header-cell *matHeaderCellDef> Project </th>
+        <td mat-cell *matCellDef="let task"> {{ task.project }} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="taskTitle">
+        <th mat-header-cell *matHeaderCellDef> Title </th>
+        <td mat-cell *matCellDef="let task"> {{ task.taskTitle }} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="priority">
+        <th mat-header-cell *matHeaderCellDef> Priority </th>
+        <td mat-cell *matCellDef="let task"> {{ task.priority }} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="module">
+        <th mat-header-cell *matHeaderCellDef> Module </th>
+        <td mat-cell *matCellDef="let task"> {{ task.module }} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="subModule">
+        <th mat-header-cell *matHeaderCellDef> Sub Module </th>
+        <td mat-cell *matCellDef="let task"> {{ task.subModule }} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="screen">
+        <th mat-header-cell *matHeaderCellDef> Screen </th>
+        <td mat-cell *matCellDef="let task"> {{ task.screen }} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef> Description </th>
+        <td mat-cell *matCellDef="let task"> {{ task.description }} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="attachmentPath">
+        <th mat-header-cell *matHeaderCellDef> Attachment </th>
+        <td mat-cell *matCellDef="let task"> {{ task.attachmentPath }} </td>
+      </ng-container>
+      
+
+      <tr mat-header-row *matHeaderRowDef="['project','taskTitle','priority', 'module', 'subModule', 'screen', 'description','attachmentPath']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['project','taskTitle', 'priority','module', 'subModule', 'screen', 'description','attachmentPath'];"
+          (dblclick)="onTaskDoubleClick(row)">
+      </tr>
+    </mat-table>
+  </mat-card-content>
+</mat-card>

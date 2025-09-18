@@ -1,0 +1,45 @@
+<div class="projects-container">
+  <mat-card *ngFor="let project of projects" class="project-card">
+    <mat-card-title>{{ project.name }}</mat-card-title>
+    <mat-card-subtitle>Deadline: {{ project.deadline }}</mat-card-subtitle>
+
+    <mat-card-content>
+      <p>{{ project.description }}</p>
+
+      <!-- Progress -->
+      <div class="progress-section">
+        <span>Progress: {{ project.progress }}%</span>
+        <mat-progress-bar mode="determinate" [value]="project.progress"></mat-progress-bar>
+      </div>
+
+      <!-- Team Members -->
+      <div class="team-section">
+        <span>Team:</span>
+        <mat-chip-listbox>
+          <mat-chip *ngFor="let member of project.team">{{ member }}</mat-chip>
+        </mat-chip-listbox>
+      </div>
+
+      <!-- Expandable details -->
+      <mat-accordion>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>Assigned Tasks</mat-panel-title>
+          </mat-expansion-panel-header>
+          <ul>
+            <li *ngFor="let task of project.tasks">{{ task }}</li>
+          </ul>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>Milestones & Deliverables</mat-panel-title>
+          </mat-expansion-panel-header>
+          <ul>
+            <li *ngFor="let milestone of project.milestones">{{ milestone }}</li>
+          </ul>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </mat-card-content>
+  </mat-card>
+</div>
